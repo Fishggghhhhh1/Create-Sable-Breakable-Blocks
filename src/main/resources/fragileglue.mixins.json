@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.mc123.fragileglue.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RapierPhysicsPipelineMixin",
+    "SubLevelHeatMapManagerSplitMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

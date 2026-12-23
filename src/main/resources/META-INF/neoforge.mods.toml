@@ -1,0 +1,83 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "fragileglue"
+version = "1.3.1"
+displayName = "机械动力：可破碎方块"
+authors = "mc123"
+logoFile = "icon.png"
+description = '''
+Create: Breakable Blocks (机械动力：可破碎方块) — a Create Aeronautics / Simulated addon
+that adds Fragile Glue: honey-glue-style region
+selection that makes blocks fragile to Sable sub-level impacts instead of gluing them.
+
+Features:
+- Right-click two corners to select a box, Ctrl + mouse wheel to resize, Shift + right-click
+  to cancel, left-click an existing region to remove it.
+- Covered blocks receive a Sable collision callback whose required impact velocity scales
+  with vanilla block hardness.
+- TNT is never converted to a fragile block.
+- When a glued physical structure splits, old glue is cleared and each resulting piece that
+  originally had glued blocks is re-glued over its full local bounds. Regions larger than the
+  configured honey-glue limit are automatically split into a grid of smaller regions.
+- Optimized lookup: per-level cached region snapshots and a section-grid index keep physics
+  uploads and collisions cheap even with many glue regions.
+- Tolerant mixin configuration: an incompatible Sable/Simulated internal target is skipped
+  instead of crashing the whole game at startup.
+
+Crafting (same 2x2 shape as Create's Super Glue, with cactus):
+  Cactus      Iron Sheet
+  Iron Nugget Cactus
+
+Requires Create, Simulated (bundled with Create Aeronautics) and Sable on Minecraft 1.21.1 /
+NeoForge 21.1.x. Tested with Create 6.0.10, Simulated 1.3.3 and Sable 2.0.6. Installing the
+companion "Sable HE Shell & Explosion Fix" mod is recommended for a more stable physics setup.
+'''
+
+[[mixins]]
+config = "fragileglue.mixins.json"
+
+[[dependencies.fragileglue]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,21.2.0)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fragileglue]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fragileglue]]
+modId = "sable"
+type = "required"
+versionRange = "[2.0.0,2.1.0)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.fragileglue]]
+modId = "simulated"
+type = "required"
+versionRange = "[1.3.0,1.4.0)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.fragileglue]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.0,6.1.0)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional: recommended companion mod with Sable lifecycle / Rapier safety fixes.
+[[dependencies.fragileglue]]
+modId = "sableshellfix"
+type = "optional"
+versionRange = "[1.0.0,2.0.0)"
+ordering = "AFTER"
+side = "BOTH"
