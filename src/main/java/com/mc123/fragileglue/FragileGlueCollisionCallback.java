@@ -14,9 +14,9 @@ import org.joml.Vector3d;
  *
  * <p>Sable's vanilla fragile callback uses a fixed 4.0 trigger velocity. Here the trigger is
  * relative to that leaf baseline and grows with vanilla destroy speed ("hardness"):
- * {@code required = 0.65 * 4.0 * sqrt(max(hardness, 0.05) / 0.2)}. The 0.65 multiplier makes
- * every block requirement 35% lower (easier to break). Stone (1.5) needs about 7.12 and an
- * iron block (5.0) about 13.0. Unbreakable blocks (hardness < 0) are skipped.</p>
+ * {@code required = 0.65 * 4.0 * sqrt(max(hardness, 0.05) / 0.2)}. The multiplier is applied
+ * when the strength table is built, not during collisions. Stone (1.5) needs about 7.12 and
+ * an iron block (5.0) about 13.0. Unbreakable blocks (hardness < 0) are skipped.</p>
  */
 public final class FragileGlueCollisionCallback implements BlockSubLevelCollisionCallback {
     public static final FragileGlueCollisionCallback INSTANCE = new FragileGlueCollisionCallback();
@@ -57,8 +57,7 @@ public final class FragileGlueCollisionCallback implements BlockSubLevelCollisio
             return CollisionResult.NONE;
         }
 
-        double hardness = state.getDestroySpeed(level, pos);
-        double required = requiredImpactVelocity(hardness);
+        double required = FragileGlueStrengthTable.requiredImpactVelocity(state);
         if (!Double.isFinite(required)
                 || impactVelocity * impactVelocity < required * required) {
             return CollisionResult.NONE;

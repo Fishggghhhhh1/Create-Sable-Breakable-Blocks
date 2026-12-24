@@ -1,6 +1,7 @@
 package com.mc123.fragileglue.network;
 
 import com.mc123.fragileglue.FragileGlueEntity;
+import com.mc123.fragileglue.FragileGlueDiagnostics;
 import com.mc123.fragileglue.FragileGlueMod;
 import foundry.veil.api.network.handler.ClientPacketContext;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -62,6 +63,9 @@ public record FragileGlueSyncBoundsPacket(AABB bounds, int glueEntityId, UUID ex
         Entity entity = context.level().getEntity(this.glueEntityId);
         if (entity instanceof FragileGlueEntity glue) {
             glue.setBounds(this.bounds);
+        } else {
+            FragileGlueDiagnostics.clientWarn(
+                    "收到易碎胶边界同步包，但客户端找不到实体 id=%s", this.glueEntityId);
         }
     }
 }

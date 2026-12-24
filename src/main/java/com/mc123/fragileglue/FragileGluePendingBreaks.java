@@ -58,7 +58,7 @@ public final class FragileGluePendingBreaks {
                 BlockState state = level.getBlockState(pos);
                 if (state.isAir() || state.liquid()
                         || state.getBlock() instanceof TntBlock
-                        || state.getDestroySpeed(level, pos) < 0.0D) {
+                        || !Double.isFinite(FragileGlueStrengthTable.requiredImpactVelocity(state))) {
                     continue;
                 }
                 breakWithoutItemDrop(level, pos, state);

@@ -1,6 +1,7 @@
 package com.mc123.fragileglue.client;
 
 import com.mc123.fragileglue.FragileGlueMod;
+import com.mc123.fragileglue.FragileGlueStrengthTable;
 import dev.simulated_team.simulated.index.SimClickInteractions;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.api.distmarker.Dist;
@@ -9,6 +10,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -31,6 +34,11 @@ public final class FragileGlueClientEvents {
         }
     }
 
+    @SubscribeEvent
+    public static void clientTick(ClientTickEvent.Post event) {
+        FragileGlueDiagnosticsClient.onClientTick(event);
+    }
+
     @EventBusSubscriber(modid = FragileGlueMod.MODID, value = Dist.CLIENT, bus = Bus.MOD)
     public static final class ModBusEvents {
         private ModBusEvents() {
@@ -45,6 +53,11 @@ public final class FragileGlueClientEvents {
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(FragileGlueMod.FRAGILE_GLUE_ENTITY.get(), FragileGlueRenderer::new);
             FragileGlueMod.LOGGER.info("Registered Fragile Glue client renderer");
+        }
+
+        @SubscribeEvent
+        public static void registerClientReloadListeners(RegisterClientReloadListenersEvent event) {
+            event.registerReloadListener(FragileGlueStrengthTable.createReloadListener());
         }
     }
 }

@@ -16,5 +16,11 @@ public final class FragileGlueNetwork {
                 FragileGlueChangeBoundsPacket.TYPE, FragileGlueChangeBoundsPacket.CODEC, FragileGlueChangeBoundsPacket::handle);
         INSTANCE.registerClientbound(
                 FragileGlueSyncBoundsPacket.TYPE, FragileGlueSyncBoundsPacket.CODEC, FragileGlueSyncBoundsPacket::handle);
+        INSTANCE.registerServerbound(
+                FragileGlueDiagnosticsRequestPacket.TYPE, FragileGlueDiagnosticsRequestPacket.CODEC,
+                FragileGlueDiagnosticsRequestPacket::handle);
+        INSTANCE.registerClientbound(
+                FragileGlueDiagnosticsResponsePacket.TYPE, FragileGlueDiagnosticsResponsePacket.CODEC,
+                FragileGlueDiagnosticsResponsePacket::handle);
     }
 }

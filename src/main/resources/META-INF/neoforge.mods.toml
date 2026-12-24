@@ -4,12 +4,12 @@ license = "MIT"
 
 [[mods]]
 modId = "fragileglue"
-version = "1.3.1"
+version = "1.3.2.2"
 displayName = "机械动力：可破碎方块"
 authors = "mc123"
 logoFile = "icon.png"
 description = '''
-Create: Breakable Blocks (机械动力：可破碎方块) — a Create Aeronautics / Simulated addon
+Create Sable Breakable Blocks (机械动力：可破碎方块) — a Create Aeronautics / Simulated addon
 that adds Fragile Glue: honey-glue-style region
 selection that makes blocks fragile to Sable sub-level impacts instead of gluing them.
 
